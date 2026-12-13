@@ -1,24 +1,25 @@
+import { asset } from "../../content/asset";
 import { portrait } from "../../content/portfolio";
 
 export const canvasWidth = 520;
 export const canvasHeight = Math.round(canvasWidth * portrait.height / portrait.width);
 export const canvasPad = 46;
 // Head and hand positions are normalized to each sprite. The yo-yo uses the same hand coordinates.
-const release = { name: "release", src: "/images/danny-release.webp", head: 0.446, hand: [0.242, 0.4705], string: 56, swing: -9 } as const;
-const glide = { name: "glide", src: "/images/danny-glide.webp", head: 0.174, hand: [0.101, 0.648], string: 60, swing: 15 } as const;
-const bank = { name: "bank", src: "/images/danny-bank.webp", head: 0.275, hand: [0.226, 0.658], string: 52, swing: -10 } as const;
+const release = { name: "release", src: asset("/images/danny-release.webp"), head: 0.446, hand: [0.242, 0.4705], string: 56, swing: -9 } as const;
+const glide = { name: "glide", src: asset("/images/danny-glide.webp"), head: 0.174, hand: [0.101, 0.648], string: 60, swing: 15 } as const;
+const bank = { name: "bank", src: asset("/images/danny-bank.webp"), head: 0.275, hand: [0.226, 0.658], string: 52, swing: -10 } as const;
 export const poses = [
   { name: "seated", src: "", head: 0.515, hand: [0.0838, 0.357], string: 46, swing: 0 },
   release,
   glide,
-  { name: "roll", src: "/images/danny-roll.webp", head: 0.70, hand: [0.185, 0.373], string: 66, swing: -14 },
+  { name: "roll", src: asset("/images/danny-roll.webp"), head: 0.70, hand: [0.185, 0.373], string: 66, swing: -14 },
   { ...glide, swing: 5 },
   { ...release, swing: -16 },
   bank,
   // The bank artwork again: the figure is turned over instead of redrawn.
   { ...bank, name: "tumble", swing: 8 },
   { ...glide, swing: 9 },
-  { name: "landing", src: "/images/danny-landing.webp", head: 0.555, hand: [0.0625, 0.362], string: 45, swing: -25 },
+  { name: "landing", src: asset("/images/danny-landing.webp"), head: 0.555, hand: [0.0625, 0.362], string: 45, swing: -25 },
 ] as const;
 
 // One somersault, in degrees: over onto the back, a hang upside down, then around to upright.

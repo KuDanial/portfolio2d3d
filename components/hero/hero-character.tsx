@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "../../content/asset";
 import { portrait } from "../../content/portfolio";
 import { HeroYoyo } from "./hero-yoyo";
 
@@ -18,7 +19,7 @@ export function HeroCharacter() {
         />
         <Image
           className="hero-empty-chair"
-          src="/images/danny-empty-chair.webp"
+          src={asset("/images/danny-empty-chair.webp")}
           alt=""
           width={720}
           height={1002}

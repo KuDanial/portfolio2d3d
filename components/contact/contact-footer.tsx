@@ -1,3 +1,4 @@
+import { asset } from "../../content/asset";
 import { profile } from "../../content/portfolio";
 import { Icon } from "../shared/icon";
 import { SectionTitle } from "../shared/section-title";
@@ -20,7 +21,7 @@ export function ContactFooter() {
         <div className="fall-landing" aria-hidden="true" hidden>
           <div className="fall-ground" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="fall-splash" src="/images/landing-splash.webp" alt="" width={760} height={176} loading="lazy" />
+          <img className="fall-splash" src={asset("/images/landing-splash.webp")} alt="" width={760} height={176} loading="lazy" />
         </div>
         <div className="footer-end">
           <a href={`mailto:${profile.email}`}>{profile.email} <Icon name="diagonal" /></a>

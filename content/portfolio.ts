@@ -1,3 +1,5 @@
+import { asset } from "./asset";
+
 export type Project = {
   id: string;
   name: string;
@@ -16,11 +18,11 @@ export const profile = {
   email: "tengkuahmaddanial420@gmail.com",
   github: "https://github.com/KuDanial",
   linkedin: "https://www.linkedin.com/in/tengkuahmaddanial/",
-  resume: "/Tengku-Ahmad-Danial-Resume.pdf",
+  resume: asset("/Tengku-Ahmad-Danial-Resume.pdf"),
 };
 
 export const portrait = {
-  src: "/images/danny-seated.webp",
+  src: asset("/images/danny-seated.webp"),
   alt: "Illustration of Danny in a black T-shirt and yellow sneakers, sitting in a black office chair and playing with a yo-yo",
   width: 1146,
   height: 1372,
@@ -34,7 +36,7 @@ export const projects: readonly Project[] = [
     color: "green",
     description: "Find a verified Quran tutor in Malaysia, agree on a lesson and follow the booking through to payment. Students, tutors and admins each get their own workspace.",
     stack: ["PHP", "MySQL", "JavaScript"],
-    image: { src: "/images/projects/tutormequran.webp", alt: "The TutorMeQuran home page with its tutor search", width: 1240, height: 800 },
+    image: { src: asset("/images/projects/tutormequran.webp"), alt: "The TutorMeQuran home page with its tutor search", width: 1240, height: 800 },
     links: [
       // The PHP repository is private, so visitors ask for access by email.
       {
@@ -51,7 +53,7 @@ export const projects: readonly Project[] = [
     color: "yellow",
     description: "Browse events, pick your tickets and book them online. Organisers publish events and track sales, while admins manage users and reports.",
     stack: ["PHP", "MySQL", "Chart.js"],
-    image: { src: "/images/projects/diza.webp", alt: "The DIZA Event Ticket home page listing trending events", width: 1240, height: 800 },
+    image: { src: asset("/images/projects/diza.webp"), alt: "The DIZA Event Ticket home page listing trending events", width: 1240, height: 800 },
     links: [
       { label: "Source", href: "https://github.com/KuDanial/DIZA-Event-Ticket-PHP" },
     ],
@@ -63,7 +65,7 @@ export const projects: readonly Project[] = [
     color: "blue",
     description: "Check who is behind a QR code before you pay. It warns you about tampered stickers, then reads the payment out loud so buyer and seller both hear it.",
     stack: ["React", "Vite", "Tailwind CSS"],
-    image: { src: "/images/projects/safeqr.webp", alt: "Three SafeQR screens: a verified merchant, the home screen and a tampered QR warning", width: 1240, height: 800 },
+    image: { src: asset("/images/projects/safeqr.webp"), alt: "Three SafeQR screens: a verified merchant, the home screen and a tampered QR warning", width: 1240, height: 800 },
     links: [
       { label: "Source", href: "https://github.com/KuDanial/SafeQR-ICT653" },
     ],

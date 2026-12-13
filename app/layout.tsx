@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { asset } from "../content/asset";
 import "./styles/globals.css";
 import "./styles/projects.css";
 import "./styles/sky.css";
@@ -17,9 +18,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#e4f2ff" };
 
+const clouds = {
+  "--cloud-bank": `url("${asset("/images/sky-cloud-bank.webp")}")`,
+  "--cloud-wisp": `url("${asset("/images/sky-cloud-wisp.webp")}")`,
+} as CSSProperties;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" style={clouds}>
       <body>{children}</body>
     </html>
   );

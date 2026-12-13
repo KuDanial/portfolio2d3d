@@ -2,6 +2,8 @@
 
 The portfolio of Tengku Ahmad Danial, a full stack developer and IT student from Kelantan, Malaysia.
 
+**[View the live site](https://kudanial.github.io/portfolio2d3d/)**
+
 It is a one-page site told as a single fall. An illustrated me sits in a chair in the sky, slips out when you scroll, tumbles past each section, and lands at the bottom.
 
 ![Four views of the site: the hero, the project cards, the experience route and the landing](docs/preview.jpg)
@@ -18,7 +20,7 @@ It is a one-page site told as a single fall. An illustrated me sits in a chair i
 
 ## Built with
 
-Next.js 16, React 19, TypeScript, GSAP and plain CSS. There is no database and no environment variables to set.
+Next.js 16, React 19, TypeScript, GSAP and plain CSS. There is no database, and nothing to configure before running it.
 
 ## Set up and run
 
@@ -36,11 +38,9 @@ git --version
 
 ### 2. Get the code
 
-On this repository's GitHub page, select **Code** and copy the HTTPS address. Then run this, with the address you copied:
-
 ```sh
-git clone <repository-address> portfolio
-cd portfolio
+git clone https://github.com/KuDanial/portfolio2d3d.git
+cd portfolio2d3d
 ```
 
 ### 3. Install the packages
@@ -88,9 +88,18 @@ To update the content, edit `content/portfolio.ts`. The bio is in `components/ab
 
 ## Publish
 
-**Vercel:** import the repository and deploy with the default Next.js settings.
+### GitHub Pages
 
-**Any static host:** run `npm run build` and upload the contents of `out/`. The site must sit at the root of its domain, so on GitHub Pages the repository has to be named `KuDanial.github.io`.
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
+
+Set it up once: in the repository, go to **Settings > Pages** and set **Source** to **GitHub Actions**. To publish again without a new commit, open the **Actions** tab, choose **Deploy to GitHub Pages** and select **Run workflow**.
+
+The workflow works out the site address by itself, so the repository can have any name.
+
+### Other hosts
+
+- **Vercel:** import the repository and deploy with the default Next.js settings.
+- **Any static host:** run `npm run build` and upload the contents of `out/`. If the site sits in a subfolder, set `NEXT_PUBLIC_BASE_PATH` to that folder first, for example `/portfolio`.
 
 ## Contact
 

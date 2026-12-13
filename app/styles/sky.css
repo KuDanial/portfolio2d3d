@@ -52,7 +52,7 @@
 }
 
 .hero-sky .hero-clouds {
-  --cloud-image: url("/images/sky-cloud-bank.webp");
+  --cloud-image: var(--cloud-bank);
   --cloud-duration: 32s;
   --cloud-travel: -112px;
   --cloud-opacity: .52;
@@ -60,11 +60,11 @@
 
 .hero-clouds span:nth-child(1) { --cloud-left: -12%; --cloud-top: 35%; --cloud-width: max(48vw, 360px); --cloud-delay: -16s; }
 .hero-clouds span:nth-child(2) { --cloud-left: 62%; --cloud-top: 28%; --cloud-width: max(48vw, 300px); --cloud-delay: -10s; --cloud-flip: -1; }
-.hero-clouds span:nth-child(3) { --cloud-left: 15%; --cloud-top: 75%; --cloud-width: max(62vw, 460px); --cloud-delay: -21s; --cloud-image: url("/images/sky-cloud-wisp.webp"); }
+.hero-clouds span:nth-child(3) { --cloud-left: 15%; --cloud-top: 75%; --cloud-width: max(62vw, 460px); --cloud-delay: -21s; --cloud-image: var(--cloud-wisp); }
 .hero-clouds span:nth-child(4) { --cloud-left: 62%; --cloud-top: 84%; --cloud-width: max(53vw, 360px); --cloud-delay: -14s; }
 
 .sky-clouds-distant {
-  --cloud-image: url("/images/sky-cloud-wisp.webp");
+  --cloud-image: var(--cloud-wisp);
   --cloud-opacity: .52;
   --cloud-duration: 36s;
   --cloud-travel: -145px;
@@ -72,7 +72,7 @@
 }
 
 .sky-clouds-near {
-  --cloud-image: url("/images/sky-cloud-bank.webp");
+  --cloud-image: var(--cloud-bank);
   --cloud-opacity: .79;
   --cloud-duration: 22s;
   --cloud-travel: -230px;
@@ -99,7 +99,7 @@
 }
 
 .sky-footer > .sky-clouds-twilight {
-  --cloud-image: url("/images/sky-cloud-bank.webp");
+  --cloud-image: var(--cloud-bank);
   --cloud-opacity: .33;
   --cloud-duration: 30s;
   --cloud-travel: -160px;
@@ -111,7 +111,7 @@
 .sky-clouds-twilight span:nth-child(1) { --cloud-left: -12%; --cloud-top: 36%; --cloud-width: 54vw; --cloud-delay: -15s; }
 .sky-clouds-twilight span:nth-child(2) { --cloud-left: 65%; --cloud-top: 19%; --cloud-width: 53vw; --cloud-delay: -13s; --cloud-flip: -1; }
 .sky-clouds-twilight span:nth-child(3) {
-  --cloud-image: url("/images/sky-cloud-wisp.webp");
+  --cloud-image: var(--cloud-wisp);
   --cloud-opacity: .4;
   --cloud-left: 34%;
   --cloud-top: 49%;
