@@ -4,6 +4,7 @@ import { FallingCharacter } from "../components/descent/falling-character";
 import { ExperienceRoute } from "../components/experience/experience-route";
 import { HeroSection } from "../components/hero/hero-section";
 import { Icon } from "../components/shared/icon";
+import { SmoothScroll } from "../components/shared/smooth-scroll";
 import { TextReveals } from "../components/shared/text-reveals";
 import { WorkSection } from "../components/work/work-section";
 import { profile } from "../content/portfolio";
@@ -41,6 +42,7 @@ export default function Home() {
       <ContactFooter />
       <FallingCharacter />
       <TextReveals />
+      <SmoothScroll />
     </>
   );
 }

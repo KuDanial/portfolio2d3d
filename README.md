@@ -20,7 +20,7 @@ It is a one-page site told as a single fall. An illustrated me sits in a chair i
 
 ## Built with
 
-Next.js 16, React 19, TypeScript, GSAP and plain CSS. There is no database, and nothing to configure before running it.
+Next.js 16, React 19, TypeScript, GSAP, Lenis and plain CSS. There is no database, and nothing to configure before running it.
 
 ## Set up and run
 
