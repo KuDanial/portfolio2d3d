@@ -1,0 +1,19 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+/*.tsbuildinfo
+/next-env.d.ts
+/.vercel/
+
+# Local tooling
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+.env*
+
+# Keep loose documents and artwork in the root folder out of the repository
+/*.pdf
+/*.png
+/*.mp4
+/*.webp
