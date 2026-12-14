@@ -20,7 +20,7 @@
 .experience h2 .heading-accent { color: var(--flight-accent); }
 
 .experience-map {
-  --route-gap: clamp(36px, 6vw, 78px);
+  --route-gap: clamp(50px, 7.2vw, 92px);
   position: relative;
   margin-top: clamp(22px, 3.5vw, 54px);
 }

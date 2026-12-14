@@ -5,10 +5,11 @@ export const experienceWaypoints = [
   { x: 730, y: 900 },
 ];
 
+// Long vertical handles keep the line upright beside each entry, so it crosses between them.
 const curves = [
-  [690, 70, 790, 94, 790, 180],
-  [790, 350, 230, 370, 230, 540],
-  [230, 710, 730, 730, 730, 900],
+  [760, 8, 790, 45, 790, 180],
+  [790, 480, 230, 240, 230, 540],
+  [230, 840, 730, 600, 730, 900],
   [730, 978, 640, 1030, 520, 1080],
 ];
 
