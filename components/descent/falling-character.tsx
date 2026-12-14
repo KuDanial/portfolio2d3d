@@ -17,7 +17,9 @@ import {
   somersaultAt,
 } from "./fall-artwork";
 import { YoyoSpool } from "../shared/yoyo-spool";
+import { play, setWind } from "../sound/sound";
 import { artworkAt, clamp, createFallTrajectory, glide, mix, smoothstep, type Flight, type Pose } from "./fall-trajectory";
+import { createYoyo } from "./yoyo-physics";
 
 export function FallingCharacter() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -70,6 +72,9 @@ export function FallingCharacter() {
     let lastProgress = -1;
     let lastFrom = -1;
     let lastTo = -1;
+    const yoyo = createYoyo();
+    // Undefined until the first frame, so reloading partway down stays quiet.
+    let heard: { visible: boolean; tumbling: boolean; contacted: boolean } | undefined;
 
     const reset = () => {
       flight = null;
@@ -169,6 +174,9 @@ export function FallingCharacter() {
       hero.toggleAttribute("data-in-flight", visible);
       if (!visible) {
         current = target;
+        yoyo.reset();
+        setWind(0);
+        heard = { visible, tumbling: false, contacted: false };
         contact?.removeAttribute("data-fall-landed");
         landing.style.setProperty("--splash-opacity", "0");
         return;
@@ -293,17 +301,30 @@ export function FallingCharacter() {
         figure.style.setProperty("--fall-hand-x", `${100 * mix(beforeHandX, afterHandX, handBlend)}%`);
         figure.style.setProperty("--fall-hand-y", `${100 * mix(beforeHandY, afterHandY, handBlend)}%`);
       }
-      const stringLength = mix(outgoing.string, incoming.string, handBlend) + Math.abs(drift) * 18;
-      const swing = mix(outgoing.swing, incoming.swing, handBlend);
-      figure.style.setProperty("--fall-string-length", `${contacted ? 49 + bounce * 28 : stringLength}%`);
-      figure.style.setProperty("--fall-string-angle", `${contacted ? swing + bounce * 45 : swing - somersault - tiltSin * 24 - drift * 36 + Math.sin(scroll / 134) * 9}deg`);
-      layer.toggleAttribute("data-yoyo-moving", airborne + landingMotion > 0.015);
-      figure.style.setProperty("--fall-yoyo-sway", `${airborne * 14 + landingMotion * 10}deg`);
-      figure.style.setProperty("--fall-yoyo-travel", `${airborne * 17 + landingMotion * 25}%`);
+      // Falling air holds the yo-yo overhead. Scrolling back up lets it hang again.
+      const lift = airborne * (1 - clamp(-scrollSpeed * 2.5));
+      const restLength = contacted ? 49 + bounce * 28 : mix(46, 88 + Math.abs(drift) * 14, lift);
+      const handOffsetX = (mix(outgoing.hand[0], incoming.hand[0], handBlend) - 0.5) * width;
+      const handOffsetY = (mix(beforeHandY, afterHandY, handBlend) - 0.5) * height;
+      const side = clamp((handOffsetX * cos - handOffsetY * sin) / (width * 0.2), -1, 1);
+      const swinging = yoyo.step(elapsed / 60, lift, side, drift * Math.cos(yoyo.angle * Math.PI / 180), restLength);
+      figure.style.setProperty("--fall-string-length", `${yoyo.length}%`);
+      figure.style.setProperty("--fall-string-angle", `${yoyo.angle - angle}deg`);
+      figure.style.setProperty("--fall-yoyo-size", String(1 + airborne * 0.5));
+      layer.toggleAttribute("data-yoyo-moving", swinging);
+
+      const tumbling = tumble > 0.5;
+      if (heard && scrollSpeed > 0) {
+        if (!heard.visible) play("leave");
+        if (tumbling && !heard.tumbling) play("flip");
+        if (contacted && !heard.contacted) play("land");
+      }
+      heard = { visible, tumbling, contacted };
+      setWind(airborne * clamp(Math.abs(scrollSpeed) * 1.5));
       contact?.toggleAttribute("data-fall-landed", contacted);
       landing.style.setProperty("--splash-opacity", contacted ? String(mix(0.28, 1, clamp(rebound * 1.8))) : "0");
       landing.style.setProperty("--splash-scale", String(mix(0.32, 1, clamp(rebound * 1.8))));
-      if (moving) schedule();
+      if (moving || swinging) schedule();
     }
 
     artworkImages.forEach((image) => image.addEventListener("load", scheduleMeasurement));

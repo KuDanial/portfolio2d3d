@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { Project } from "../../content/portfolio";
 import { Icon } from "../shared/icon";
+import { play } from "../sound/sound";
 
 // Match the three-column, stacked, and short landscape layouts in projects.css.
 const postcardSizes = "(min-width: 540px) and (max-height: 480px) 30vw, (max-width: 520px) 85vw, (max-width: 700px) 440px, (max-width: 1300px) 32vw, 420px";
@@ -20,6 +21,22 @@ function postcardTransform(dialog: HTMLDialogElement, trigger: HTMLButtonElement
   return `translate(${x}px, ${y}px) scale(${scale})`;
 }
 
+// Tip the card toward the cursor, as if it were pinned at its center.
+function tilt(event: PointerEvent<HTMLButtonElement>) {
+  if (event.pointerType !== "mouse") return;
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  card.style.setProperty("--tilt-x", `${(y * -15).toFixed(2)}deg`);
+  card.style.setProperty("--tilt-y", `${(x * 18).toFixed(2)}deg`);
+}
+
+function settle(event: PointerEvent<HTMLButtonElement>) {
+  event.currentTarget.style.removeProperty("--tilt-x");
+  event.currentTarget.style.removeProperty("--tilt-y");
+}
+
 export function ProjectPostcards({ projects }: { projects: readonly Project[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const flight = useRef<Animation | null>(null);
@@ -29,6 +46,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
     const dialog = dialogRef.current;
     if (!dialog || !selection) return;
     dialog.showModal();
+    play("open");
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       flight.current = dialog.animate([
         { transform: postcardTransform(dialog, selection.trigger), opacity: 0 },
@@ -44,6 +62,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
   function close() {
     const dialog = dialogRef.current;
     if (!dialog?.open || !selection || dialog.hasAttribute("data-closing")) return;
+    play("close");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       dialog.close();
       return;
@@ -81,6 +100,9 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
               data-color={project.color}
               type="button"
               aria-haspopup="dialog"
+              onPointerEnter={(event) => event.pointerType === "mouse" && play("paper")}
+              onPointerMove={tilt}
+              onPointerLeave={settle}
               onClick={(event) => setSelection({ project, trigger: event.currentTarget })}
             >
               <span className="postcard-paper">

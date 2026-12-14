@@ -1,0 +1,100 @@
+/* Opening sequence. html[data-intro] is "load", then "play", then removed. */
+
+.intro { display: none; }
+[data-intro] .intro {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: block;
+  overflow: clip;
+  pointer-events: none;
+  background: linear-gradient(#b9dcf8, #e8f4ff);
+}
+
+.intro-clouds span {
+  position: absolute;
+  top: -40svh;
+  left: var(--x);
+  width: max(70vw, 520px);
+  aspect-ratio: 3 / 1;
+  background: var(--cloud-bank) center / contain no-repeat;
+  animation: intro-climb 1.5s linear var(--wait) infinite;
+}
+.intro-clouds span:nth-child(1) { --x: -22%; --wait: -.2s; }
+.intro-clouds span:nth-child(2) { --x: 48%; --wait: -.65s; }
+.intro-clouds span:nth-child(3) { --x: 8%; --wait: -1.05s; }
+.intro-clouds span:nth-child(4) { --x: 62%; --wait: -1.35s; }
+@keyframes intro-climb { to { transform: translateY(190svh); } }
+
+.intro-yoyo {
+  --drop: calc(var(--progress, 0) * 52svh);
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+.intro-string {
+  position: absolute;
+  left: -1px;
+  width: 2px;
+  height: var(--drop);
+  background: #32475a;
+}
+.intro-spool {
+  position: absolute;
+  top: var(--drop);
+  left: 0;
+  width: clamp(58px, 7vw, 92px);
+  translate: -50% -4%;
+}
+.intro-spool .yoyo-spool { height: auto; animation-duration: .5s; }
+.intro-count {
+  position: absolute;
+  top: calc(var(--drop) + clamp(58px, 7vw, 92px) + 18px);
+  left: 0;
+  translate: -50%;
+  color: #18364f;
+  font: 700 clamp(20px, 2.4vw, 32px)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hold the hero off stage while loading. */
+[data-intro="load"] :is(.hero-letter, .character-frame) { visibility: hidden; animation: none !important; }
+[data-intro="load"] :is(.site-header, .hero-end) { opacity: 0; }
+
+/* The yo-yo snaps up, the sky clears, and the chair drops in. */
+[data-intro="play"] .intro { animation: intro-clear .55s .16s ease-in both; }
+[data-intro="play"] .intro-yoyo { animation: intro-snap .34s cubic-bezier(.6, -.25, .9, .5) both; }
+[data-intro="play"] .character-frame { animation: intro-drop .78s .68s both; }
+[data-intro="play"] :is(.site-header, .hero-end) { animation: intro-rise .5s 1.3s ease-out both; }
+@keyframes intro-snap { to { transform: translateY(-75svh); } }
+@keyframes intro-clear { to { opacity: 0; } }
+@keyframes intro-rise { from { opacity: 0; } }
+/* Touchdown is at 60%, which is 1.15s after "play" starts. */
+@keyframes intro-drop {
+  0% { transform: translateY(-120svh) rotate(-5deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  60% { transform: none; transform-origin: 50% 100%; }
+  72% { transform: translateY(1.5%) scale(1.035, .95); transform-origin: 50% 100%; }
+  87% { transform: translateY(-1%) scale(.99, 1.012); transform-origin: 50% 100%; }
+  100% { transform: none; transform-origin: 50% 100%; }
+}
+
+/* Two puffs of dust under the chair at touchdown. */
+.character-frame::before, .character-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -2%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 2.6;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, #fff0);
+  opacity: 0;
+}
+[data-intro="play"] .character-frame::before { --side: -1; animation: intro-dust .8s 1.15s ease-out both; }
+[data-intro="play"] .character-frame::after { --side: 1; animation: intro-dust .8s 1.15s ease-out both; }
+@keyframes intro-dust {
+  from { opacity: 0; transform: translateX(-50%) scale(.3); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translateX(calc(-50% + var(--side) * 85%)) scale(1.3); }
+}

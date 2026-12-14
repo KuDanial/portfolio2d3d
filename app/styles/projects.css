@@ -156,7 +156,17 @@
 .postcard-slot:focus-within { z-index: 1; }
 
 @media (hover: hover) {
-  .postcard:hover { transform: translateY(-5px) rotate(0deg); }
+  .postcard:hover { transform: translateY(-10px) rotate(0deg) scale(1.03); }
+  .postcard-picture img { transition: transform .6s cubic-bezier(.2, .75, .23, 1); }
+  .postcard-arrow { transition: transform .35s cubic-bezier(.2, 1.4, .35, 1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .postcard-paper {
+      transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: box-shadow .32s, transform .22s ease-out;
+    }
+    .postcard:hover .postcard-picture img { transform: scale(1.06); }
+    .postcard:hover .postcard-arrow { transform: rotate(45deg) scale(1.1); }
+  }
   .postcard:hover .postcard-paper { box-shadow: 0 18px 38px #23476432, 0 38px 66px #3a638518; }
   .postcard-slot:hover { z-index: 1; }
 }

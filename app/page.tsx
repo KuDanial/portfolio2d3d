@@ -3,9 +3,13 @@ import { ContactFooter } from "../components/contact/contact-footer";
 import { FallingCharacter } from "../components/descent/falling-character";
 import { ExperienceRoute } from "../components/experience/experience-route";
 import { HeroSection } from "../components/hero/hero-section";
+import { Intro } from "../components/intro/intro";
 import { Icon } from "../components/shared/icon";
+import { LetterPush } from "../components/shared/letter-push";
 import { SmoothScroll } from "../components/shared/smooth-scroll";
 import { TextReveals } from "../components/shared/text-reveals";
+import { SkyStage } from "../components/sky/sky-stage";
+import { SoundToggle } from "../components/sound/sound-toggle";
 import { WorkSection } from "../components/work/work-section";
 import { profile } from "../content/portfolio";
 
@@ -13,12 +17,14 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <SkyStage />
       <header className="site-header">
         <nav className="site-nav" aria-label="Main navigation">
           <a className="nav-home" href="#top" aria-label={`${profile.name}, back to top`}><Icon name="code" /></a>
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
+          <SoundToggle />
         </nav>
       </header>
 
@@ -42,6 +48,8 @@ export default function Home() {
       <ContactFooter />
       <FallingCharacter />
       <TextReveals />
+      <LetterPush />
+      <Intro />
       <SmoothScroll />
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { play } from "../sound/sound";
 import styles from "./sneaker-runner.module.css";
 
 const DEFAULT_WIDTH = 320;
@@ -243,6 +244,7 @@ export function SneakerRunner() {
         } catch {
           // The current session can still track a best score.
         }
+        play("crash");
         setPhase("over");
         return;
       }
@@ -254,13 +256,14 @@ export function SneakerRunner() {
     return () => cancelAnimationFrame(frame);
   }, [best, phase]);
 
-  function play() {
+  function start() {
     if (phase !== "running") {
       run.current = createRun(canvas.current?.width);
       setScore(0);
       setPhase("running");
     } else if (run.current.lift === 0) {
       run.current.velocity = 250;
+      play("jump");
     }
   }
 
@@ -273,13 +276,13 @@ export function SneakerRunner() {
     }
     if (event.key === " " || event.key === "ArrowUp") {
       event.preventDefault();
-      if (!event.repeat) play();
+      if (!event.repeat) start();
     }
   }
 
   return (
     <div className={styles.runner}>
-      <button type="button" aria-describedby="footer-game-instructions" onClick={play} onKeyDown={handleKey}>
+      <button type="button" aria-describedby="footer-game-instructions" onClick={start} onKeyDown={handleKey}>
         <span className={styles.labels}>
           <span>{phase === "ready" ? "Play Sneaker Run" : phase === "running" ? "Jump" : "Play again"}</span>
           <span aria-hidden="true">{score} <span className={styles.best}>Best {best}</span></span>

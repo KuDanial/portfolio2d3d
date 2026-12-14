@@ -11,7 +11,11 @@ It is a one-page site told as a single fall. An illustrated me sits in a chair i
 ## Features
 
 - A character that falls, changes pose and somersaults as you scroll, and goes back up when you scroll up
-- A yo-yo you can drag in the opening scene
+- An opening scene that plays while the page loads, and skips as soon as you scroll, tap or press a key
+- A yo-yo you can drag in the opening scene, and that streams overhead during the fall
+- A sky that goes from day to sunset to night on the way down
+- Headline letters and project cards that react to the cursor
+- Sound effects made in the browser, with a mute button in the menu
 - Project cards that open for details
 - A flight path through my experience and studies
 - A small sneaker running game in the footer

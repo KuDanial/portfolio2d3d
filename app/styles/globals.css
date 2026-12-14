@@ -68,6 +68,7 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 
 /* Header and hero scene */
 .hero-shell {
+  overflow-x: clip;
   position: relative;
   padding-top: var(--hero-top);
   background:
@@ -130,6 +131,31 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 }
 .site-nav a:hover { background-color: #fff8; color: var(--accent); }
 .site-nav a:focus-visible { outline-color: var(--accent); outline-offset: -2px; }
+.nav-sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition: background-color .2s ease;
+}
+.nav-sound:hover { background-color: #fff8; }
+.nav-sound:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+.nav-sound[aria-pressed="false"] { opacity: .62; }
+.site-nav, .site-nav::before { transition: color .4s, background-color .4s, border-color .4s; }
+[data-night] .site-nav { color: #eaf3ff; }
+[data-night] .site-nav::before {
+  border-color: #ffffff2e;
+  background: #28415cd9;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 10px 28px #0006;
+}
+[data-night] .site-nav::after { opacity: .08; }
+[data-night] .site-nav a:hover, [data-night] .nav-sound:hover { background-color: #fff2; color: #fff; }
+[data-night] .site-nav a:focus-visible { outline-color: #fff; }
 .site-nav .nav-home {
   position: relative;
   min-width: 44px;
@@ -481,26 +507,26 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 /* Scroll text motion, with a fallback for browsers without view timelines */
 @media (prefers-reduced-motion: no-preference) {
   :root { --heading-rise: text-heading-rise 1150ms cubic-bezier(.2, .7, .24, 1); }
-  .hero-heading { --hero-arrival-duration: 1280ms; }
-  .hero-name > span:nth-child(1) { --letter-start: -.32em; --letter-delay: 0ms; }
-  .hero-name > span:nth-child(2) { --letter-start: .21em; --letter-delay: 80ms; }
-  .hero-name > span:nth-child(3) { --letter-start: -.17em; --letter-delay: 160ms; }
-  .hero-name > span:nth-child(4) { --letter-start: .31em; --letter-delay: 240ms; }
-  .hero-name > span:nth-child(5) { --letter-start: -.23em; --letter-delay: 320ms; }
+  .hero-name > span:nth-child(1) { --letter-delay: 0ms; }
+  .hero-name > span:nth-child(2) { --letter-delay: 95ms; }
+  .hero-name > span:nth-child(3) { --letter-delay: 190ms; }
+  .hero-name > span:nth-child(4) { --letter-delay: 285ms; }
+  .hero-name > span:nth-child(5) { --letter-delay: 380ms; }
   .hero-heading:not([data-text-outside]) .hero-letter {
-    animation: hero-letter-arrive var(--hero-arrival-duration) var(--letter-delay) cubic-bezier(.2, .65, .3, 1) backwards;
+    animation: hero-letter-slam 620ms var(--letter-delay) cubic-bezier(.3, 0, .2, 1) backwards;
   }
 
-  /* Sweep across the letter shapes after the final letter settles. */
+  /* Each letter carries its own shine, because a letter that is being pushed leaves a shared one behind. */
   @supports (background-clip: text) {
-    .hero-heading:not([data-text-outside]) .hero-name {
+    .hero-heading:not([data-text-outside]) .hero-letter {
       --hero-sheen: linear-gradient(108deg, var(--ink) 39%, #373737 46%, #7c7c7c 50%, #424242 54%, var(--ink) 61%);
       background-size: 300% 100%;
       background-clip: text;
-      /* Tight letter spacing ends the box inside the last letter. Extend the paint to cover it. */
+      /* Tight letter spacing ends the box inside the letter. Extend the paint to cover it. */
       padding-inline-end: .073em;
       margin-inline-end: -.073em;
-      animation: hero-name-sweep 1250ms calc(var(--hero-arrival-duration) + 450ms) cubic-bezier(.36, .12, .58, .96);
+      animation: hero-letter-slam 620ms var(--letter-delay) cubic-bezier(.3, 0, .2, 1) backwards,
+        hero-name-sweep 900ms calc(2300ms + var(--letter-delay) * 1.6) linear;
     }
   }
   [data-heading-pending]:not([data-text-seen]) .heading-letter {
@@ -537,9 +563,11 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
   0% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-@keyframes hero-letter-arrive {
-  from { opacity: 0; transform: translateY(var(--letter-start)); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes hero-letter-slam {
+  0% { opacity: 0; transform: translateY(-.1em) scale(2.5); filter: blur(16px); }
+  55% { opacity: 1; transform: scale(.95); filter: blur(0); }
+  76% { transform: scale(1.025); }
+  100% { transform: none; }
 }
 @keyframes heading-letter-pop {
   0% {

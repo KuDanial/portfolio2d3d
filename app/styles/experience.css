@@ -6,8 +6,16 @@
   --flight-blue: #315c81;
   --flight-accent: var(--accent);
   max-width: 1240px;
-  padding-block: clamp(64px, 8vw, 115px);
+  /* The extra room below lets the sky turn to night before the contact section arrives. */
+  padding-block: clamp(64px, 8vw, 115px) clamp(150px, 32svh, 320px);
 }
+.experience :is(h3, p, span, strong, li) { transition: color .25s, border-color .25s; }
+[data-night] .experience {
+  --flight-ink: #edf5fd;
+  --flight-muted: #dde8f2;
+  --flight-blue: #a8c8e6;
+}
+[data-night] .experience-skills svg { filter: brightness(1.7); }
 
 .experience h2 .heading-accent { color: var(--flight-accent); }
 

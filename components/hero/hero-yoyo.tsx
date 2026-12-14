@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type PointerEvent } from "react";
 import { YoyoSpool } from "../shared/yoyo-spool";
+import { play } from "../sound/sound";
 
 type Pose = { angle: number; length: number };
 type Grab = { pointerId: number; offsetX: number; offsetY: number };
@@ -55,6 +56,7 @@ export function HeroYoyo() {
   function springBack(pull: Pull) {
     const line = lineRef.current;
     if (!line) return;
+    play("yoyo");
     line.dataset.pull = "return";
     const from = pull.current;
     const { rest } = pull;
