@@ -424,12 +424,12 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 @media (701px <= width <= 1080px) and (min-height: 750px) {
   .character-frame { height: min(62svh, 640px); }
 }
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .footer-end { grid-template-columns: 1fr auto; }
-  .footer-end > a:first-child, .footer-socials, .footer-top { grid-column: 1 / -1; }
   .footer-top { justify-self: start; }
 }
 @media (max-width: 700px) {
+  .footer-end > * { grid-column: 1 / -1; }
   :root { --hero-top: 80px; }
   .hero { min-height: clamp(340px, calc(85svh - var(--hero-top)), 665px); }
   .hero-heading { inset-block-start: clamp(60px, calc(16svh - 32px), 108px); }
@@ -497,6 +497,9 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
       --hero-sheen: linear-gradient(108deg, var(--ink) 39%, #373737 46%, #7c7c7c 50%, #424242 54%, var(--ink) 61%);
       background-size: 300% 100%;
       background-clip: text;
+      /* Tight letter spacing ends the box inside the last letter. Extend the paint to cover it. */
+      padding-inline-end: .073em;
+      margin-inline-end: -.073em;
       animation: hero-name-sweep 1250ms calc(var(--hero-arrival-duration) + 450ms) cubic-bezier(.36, .12, .58, .96);
     }
   }
